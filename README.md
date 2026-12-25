@@ -53,7 +53,7 @@ Edita `src/carousels.js`. Cada carrusel tiene:
 | Campo    | Qué es                                               |
 |----------|------------------------------------------------------|
 | `folder` | Carpeta dentro de `src/assets/clases/`               |
-| `label`  | Texto pequeño amarillo sobre el título               |
+| `label`  | Nombre interno de la dinámica (no se muestra)        |
 | `title`  | Título del carrusel                                  |
 | `alt`    | Descripción de la foto para accesibilidad / buscador |
 
@@ -86,16 +86,16 @@ columnas). En celular siempre se ve 1 foto y se desliza con el dedo.
 
 ## Estilos y colores
 
-Los colores y tipografías están en `:root` al inicio de `src/App.css`:
+Los colores y tipografías están en `:root` al inicio de `src/tokens.css`:
 
-| Variable      | Uso                                |
-|---------------|------------------------------------|
-| `--bg`, `--bg-2`, `--panel` | Fondos oscuros       |
-| `--yellow`    | Color de acento (botones, títulos) |
-| `--text`, `--muted` | Texto principal y secundario |
-| `--line`, `--line-strong` | Bordes finos           |
+| Variable                                        | Uso                              |
+|-------------------------------------------------|----------------------------------|
+| `--color-paper`, `--color-paper-2`, `--color-paper-3` | Fondos oscuros             |
+| `--color-accent`, `--color-accent-ink`          | Amarillo de marca y texto encima |
+| `--color-ink`, `--color-ink-2`, `--color-muted` | Textos                           |
+| `--color-rule`                                  | Líneas y bordes                  |
 
-Tipografías: *Anton* (títulos), *Archivo* (texto), *JetBrains Mono* (etiquetas).
+Tipografías: *Anton* (títulos) y *Archivo* (texto). El diseño de la página está en `src/App.css`.
 
 ## Dónde editar cada cosa
 
@@ -103,7 +103,7 @@ Tipografías: *Anton* (títulos), *Archivo* (texto), *JetBrains Mono* (etiquetas
 |--------------------------------------|---------------------------------------------------|
 | Número de WhatsApp y mensaje         | `PHONE` y `WHATSAPP` al inicio de `src/App.jsx`   |
 | Módulos del temario                  | Lista `MODULES` en `src/App.jsx`                  |
-| Palabras que corren en la cinta      | Lista `TICKER` en `src/App.jsx`                   |
+| Temas de la franja amarilla          | Lista `TICKER` en `src/App.jsx`                   |
 | Textos de Aprende / Practica / Aplica| Sección `Method()` en `src/App.jsx`               |
 | Fotos fijas (hero, pizarra, ...)     | `src/assets/img/` e imports al inicio de `App.jsx`|
 | Menú superior                        | Función `Header()` en `src/App.jsx`               |

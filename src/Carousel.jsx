@@ -15,7 +15,7 @@ function Chevron({ dir }) {
  * `wide` muestra 2 fotos a la vez en escritorio (para carruseles de ancho completo).
  */
 export default function Carousel({ name, wide = false }) {
-  const { label, title, alt, images } = getCarousel(name)
+  const { title, alt, images } = getCarousel(name)
   const trackRef = useRef(null)
   const [index, setIndex] = useState(0)
   const [atEnd, setAtEnd] = useState(false)
@@ -54,13 +54,10 @@ export default function Carousel({ name, wide = false }) {
       aria-label={title}
     >
       <header className="carousel__head">
-        <div>
-          <p className="carousel__label">{label}</p>
-          <h3 className="carousel__title">{title}</h3>
-        </div>
+        <h3 className="carousel__title">{title}</h3>
         <div className="carousel__controls">
           <span className="carousel__count" aria-live="polite">
-            {String(index + 1).padStart(2, '0')} <i>/</i> {String(images.length).padStart(2, '0')}
+            {index + 1} de {images.length}
           </span>
           <button type="button" className="carousel__btn" onClick={() => move(-1)} disabled={index === 0} aria-label="Foto anterior">
             <Chevron dir="left" />
@@ -83,7 +80,7 @@ export default function Carousel({ name, wide = false }) {
       >
         {images.map((src, i) => (
           <figure className="carousel__slide" key={src} style={{ '--photo': `url("${src}")` }}>
-            <img src={src} alt={`${alt} (${i + 1} de ${images.length})`} loading="lazy" draggable="false" />
+            <img src={src} alt={`${alt} (${i + 1} de ${images.length})`} width="1600" height="1200" loading="lazy" draggable="false" />
           </figure>
         ))}
       </div>

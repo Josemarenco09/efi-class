@@ -4,6 +4,7 @@ import multimetro from './assets/img/multimetro.jpg'
 import escaner from './assets/img/escaner.jpg'
 import pizarra from './assets/img/pizarra.jpg'
 import domino from './assets/img/domino.jpg'
+import taller from './assets/clases/test/03.jpg'
 
 const PHONE = '318 193 9942'
 const WHATSAPP =
@@ -51,7 +52,7 @@ const MODULES = [
 
 const YEAR = new Date().getFullYear()
 
-const TICKER = ['ECU', 'MAP', 'TPS', 'CKP', 'O₂', 'PWM', 'IAC', 'K-Line', 'CAN Bus', 'Inyectores', 'Osciloscopio', 'Escáner']
+const TICKER = ['ECU', 'MAP', 'TPS', 'CKP', 'O2', 'PWM', 'IAC', 'K-Line', 'CAN Bus', 'Inyectores', 'Osciloscopio', 'Escáner']
 
 function Icon({ name }) {
   const common = {
@@ -68,7 +69,7 @@ function Icon({ name }) {
   switch (name) {
     case 'ecu':
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <rect x="6" y="6" width="12" height="12" rx="1.5" />
           <path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4" />
           <path d="M9.5 10h5M9.5 12h3M9.5 14h5" />
@@ -76,7 +77,7 @@ function Icon({ name }) {
       )
     case 'sensor':
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <path d="M8 14.5V4a2 2 0 1 1 4 0v10.5a3.5 3.5 0 1 1-4 0Z" />
           <path d="M10 9v7" />
           <path d="M15 5h5M15 9h3M15 13h5" />
@@ -84,14 +85,14 @@ function Icon({ name }) {
       )
     case 'wave':
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="M4 12h3l1.5-4 2 8 2-8 2 8 1.5-4h4" />
         </svg>
       )
     case 'throttle':
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <circle cx="12" cy="12" r="6.5" />
           <path d="M7.5 16.5 16.5 7.5" />
           <path d="M2 9v6M22 9v6M2 12h3.5M18.5 12H22" />
@@ -99,7 +100,7 @@ function Icon({ name }) {
       )
     case 'network':
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <circle cx="12" cy="5" r="2.2" />
           <circle cx="5" cy="12" r="2.2" />
           <circle cx="19" cy="12" r="2.2" />
@@ -109,7 +110,7 @@ function Icon({ name }) {
       )
     case 'scanner':
       return (
-        <svg {...common}>
+        <svg {...common} aria-hidden="true">
           <rect x="5" y="2" width="14" height="20" rx="2" />
           <rect x="7.5" y="4.5" width="9" height="7" rx="1" />
           <path d="M8.5 9.5l1.5-2 1.5 1.5 2-2.5 1.5 2" />
@@ -152,11 +153,16 @@ function WhatsAppIcon() {
   )
 }
 
-function Arrow() {
+function Brand({ size = 30 }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <a href="#inicio" className="brand" aria-label="EFI Training, inicio">
+      <span className="brand__mark">
+        <EngineMark size={size} />
+      </span>
+      <span className="brand__name">
+        EFI <span>Training</span>
+      </span>
+    </a>
   )
 }
 
@@ -164,20 +170,13 @@ function Header() {
   return (
     <header className="header">
       <div className="container header__inner">
-        <a href="#inicio" className="brand" aria-label="EFI Training, inicio">
-          <span className="brand__mark">
-            <EngineMark size={30} />
-          </span>
-          <span className="brand__name">
-            EFI <span>Training</span>
-          </span>
-        </a>
+        <Brand />
         <nav className="nav" aria-label="Principal">
           <a href="#temario">Temario</a>
           <a href="#metodo">Método</a>
           <a href="#herramientas">Herramientas</a>
         </nav>
-        <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn btn--small">
+        <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn btn--line">
           Reservar cupo
         </a>
       </div>
@@ -188,72 +187,43 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="inicio">
-      <div className="hero__grid-bg" aria-hidden="true" />
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow">
-            <span className="eyebrow__dot" /> Motocicletas · Sistema EFI
-          </p>
-          <h1 className="hero__title">
-            Curso de inyección <span className="hl">electrónica</span>
-            <span className="hero__level">
-              <i /> Nivel principiante – intermedio
-            </span>
-          </h1>
-          <p className="hero__lead">
-            Entiende cómo funciona la inyección de tu moto, desde la ECU hasta el diagnóstico con
-            escáner. Un curso práctico, explicado de una manera diferente y pensado para el taller.
-          </p>
+          <h1 className="hero__title">Curso de inyección electrónica</h1>
+          <p className="lead">Entiende la inyección de tu moto, de la ECU al escáner.</p>
           <div className="hero__actions">
             <a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn">
               <WhatsAppIcon /> Reserva tu cupo
             </a>
-            <a href="#temario" className="btn btn--ghost">
-              Ver temario <Arrow />
+            <a href="#temario" className="link">
+              Ver temario
             </a>
           </div>
-          <ol className="steps">
-            <li>Aprende</li>
-            <li>Practica</li>
-            <li>Aplica</li>
-          </ol>
+          <p className="hero__level">Motocicletas con sistema EFI, nivel principiante a intermedio.</p>
         </div>
-
-        <div className="hero__visual">
-          <figure className="frame">
-            <img src={multimetro} alt="Medición con multímetro en el cableado de una motocicleta" />
-            <span className="frame__corner frame__corner--tl" />
-            <span className="frame__corner frame__corner--br" />
-            <figcaption className="readout">
-              <span className="readout__label">V DC</span>
-              <span className="readout__value">2.67</span>
-              <span className="readout__tag">Señal TPS</span>
-            </figcaption>
-          </figure>
-          <div className="hex-inset">
-            <img src={escaner} alt="Escáner automotriz mostrando una forma de onda" />
-          </div>
-          <svg className="hero__wave" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 60 H60 V20 H110 V60 H160 V20 H210 V60 H260 V20 H310 V60 H360 V20 H410 V60 H460 V20 H510 V60 H600" />
-          </svg>
-        </div>
+        <figure className="hero__photo">
+          <img
+            src={taller}
+            alt="Estudiantes del curso midiendo el sistema de inyección de una motocicleta en el taller"
+            width="1600"
+            height="1200"
+            fetchPriority="high"
+          />
+          <figcaption>Pruebas en el taller, con la moto y los equipos en la mano.</figcaption>
+        </figure>
       </div>
     </section>
   )
 }
 
-function Ticker() {
-  const items = [...TICKER, ...TICKER]
+function Terms() {
   return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker__track">
-        {items.map((t, i) => (
-          <span key={i}>
-            {t}
-            <i>/</i>
-          </span>
+    <div className="terms">
+      <ul className="container terms__list" aria-label="Temas del curso">
+        {TICKER.map((t) => (
+          <li key={t}>{t}</li>
         ))}
-      </div>
+      </ul>
     </div>
   )
 }
@@ -262,12 +232,9 @@ function Syllabus() {
   return (
     <section className="section" id="temario">
       <div className="container">
-        <div className="section__head">
-          <p className="kicker">Temario</p>
-          <h2 className="section__title">
-            Lo que vas a <span className="hl-text">aprender</span>
-          </h2>
-          <p className="section__intro">
+        <div className="head head--split">
+          <h2>Lo que vas a aprender</h2>
+          <p className="lead">
             Seis módulos que recorren el sistema de inyección completo, en el mismo orden en que lo
             vas a encontrar en una moto real.
           </p>
@@ -276,18 +243,18 @@ function Syllabus() {
         <ol className="modules">
           {MODULES.map((m) => (
             <li className="module" key={m.title}>
-              <span className="module__icon">
+              <div className="module__title">
                 <Icon name={m.icon} />
-              </span>
-              <div className="module__body">
                 <h3>{m.title}</h3>
-                <p>{m.desc}</p>
               </div>
-              <ul className="module__topics">
-                {m.topics.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
+              <div className="module__body">
+                <p>{m.desc}</p>
+                <ul className="module__topics">
+                  {m.topics.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>
@@ -299,53 +266,42 @@ function Syllabus() {
 function Method() {
   return (
     <section className="section section--alt" id="metodo">
-      <div className="stripes" aria-hidden="true" />
-      <div className="container method">
-        <div className="method__copy">
-          <p className="kicker">Nuestro método</p>
-          <h2 className="section__title">
-            La inyección electrónica, aprendida de una manera{' '}
-            <span className="hl-text">diferente</span>
-          </h2>
-          <p className="section__intro">
-            Nada de memorizar diapositivas. Los conceptos se construyen en pizarra, se refuerzan con
-            dinámicas y se comprueban con la moto y los equipos en la mano.
-          </p>
+      <div className="container">
+        <h2 className="statement">La inyección electrónica, aprendida de una manera diferente</h2>
+        <p className="lead statement__lead">
+          Nada de memorizar diapositivas. Los conceptos se construyen en pizarra, se refuerzan con
+          dinámicas y se comprueban con la moto y los equipos en la mano.
+        </p>
 
-          <div className="pillars">
-            <div className="pillar">
-              <h3>Aprende</h3>
-              <p>Entiende la lógica del sistema: qué mide cada sensor y qué decide la ECU.</p>
-            </div>
-            <div className="pillar">
-              <h3>Practica</h3>
-              <p>Mide, compara valores y lee señales reales con multímetro, osciloscopio y escáner.</p>
-            </div>
-            <div className="pillar">
-              <h3>Aplica</h3>
-              <p>Lleva el diagnóstico al taller con un procedimiento claro y ordenado.</p>
-            </div>
-          </div>
-        </div>
+        <ol className="pillars">
+          <li>
+            <h3>Aprende</h3>
+            <p>Entiende la lógica del sistema: qué mide cada sensor y qué decide la ECU.</p>
+          </li>
+          <li>
+            <h3>Practica</h3>
+            <p>Mide, compara valores y lee señales reales con multímetro, osciloscopio y escáner.</p>
+          </li>
+          <li>
+            <h3>Aplica</h3>
+            <p>Lleva el diagnóstico al taller con un procedimiento claro y ordenado.</p>
+          </li>
+        </ol>
 
-        <div className="method__gallery">
-          <figure className="photo photo--a">
-            <img src={pizarra} alt="Pizarra con el esquema del sensor de temperatura conectado a la ECU" />
-            <figcaption>
-              Del sensor a la ECU, paso a paso en pizarra
-            </figcaption>
+        <div className="method__photos">
+          <figure className="photo">
+            <img src={pizarra} alt="Pizarra con el esquema del sensor de temperatura conectado a la ECU" width="1035" height="720" loading="lazy" />
+            <figcaption>Del sensor a la ECU, paso a paso en pizarra.</figcaption>
           </figure>
-          <figure className="photo photo--b">
-            <img src={domino} alt="Dinámica de aprendizaje con fichas de dominó" />
-            <figcaption>
-              Dinámicas con fichas para fijar conceptos
-            </figcaption>
+          <figure className="photo">
+            <img src={domino} alt="Dinámica de aprendizaje con fichas de dominó" width="1220" height="1157" loading="lazy" />
+            <figcaption>Dinámicas con fichas para fijar conceptos.</figcaption>
           </figure>
         </div>
-      </div>
 
-      <div className="container method__carousel">
-        <Carousel name="clase" wide />
+        <div className="section__carousel">
+          <Carousel name="clase" wide />
+        </div>
       </div>
     </section>
   )
@@ -355,12 +311,9 @@ function Dynamics() {
   return (
     <section className="section" id="dinamicas">
       <div className="container">
-        <div className="dynamics__head">
-          <p className="kicker">Dinámicas</p>
-          <h2 className="section__title">
-            Se aprende <span className="hl-text">jugando</span>
-          </h2>
-          <p className="section__intro">
+        <div className="head head--split">
+          <h2>Se aprende jugando</h2>
+          <p className="lead">
             Juegos y evaluaciones interactivas para repasar lo visto y fijar cada concepto antes de
             llegar a la moto.
           </p>
@@ -378,55 +331,58 @@ function Tools() {
   const tools = [
     {
       name: 'Multímetro',
-      spec: 'V · Ω · A',
+      spec: 'V, Ω, A',
       text: 'Voltajes de referencia, continuidad y resistencia de sensores y actuadores.',
     },
     {
       name: 'Osciloscopio',
-      spec: 'Hz · % · ms',
+      spec: 'Hz, %, ms',
       text: 'Visualiza la señal real: frecuencia, PWM y ciclo de trabajo de cada componente.',
     },
     {
       name: 'Escáner',
-      spec: 'DTC · Live data',
+      spec: 'Códigos DTC y datos en vivo',
       text: 'Lectura de códigos de falla y datos en vivo por K-Line y CAN Bus.',
     },
   ]
   return (
-    <section className="section" id="herramientas">
-      <div className="container tools">
-        <div className="tools__media">
-          <img src={escaner} alt="Escáner de diagnóstico en uso" />
-          <div className="tools__badge">
-            <span>Prácticas</span>
-            <strong>en motocicleta</strong>
-          </div>
-        </div>
-        <div className="tools__copy">
-          <p className="kicker">Herramientas</p>
-          <h2 className="section__title">
-            Diagnóstico con los <span className="hl-text">equipos reales</span>
-          </h2>
-          <p className="section__intro">
+    <section className="section section--alt" id="herramientas">
+      <div className="container">
+        <div className="head">
+          <h2>Diagnóstico con los equipos reales</h2>
+          <p className="lead">
             Aprendes a usar los tres equipos que necesitas para encontrar cualquier falla en el
             sistema de inyección.
           </p>
+        </div>
+
+        <div className="tools">
+          <div className="tools__media">
+            <figure className="photo">
+              <img src={escaner} alt="Escáner de diagnóstico mostrando una forma de onda" width="1254" height="1254" loading="lazy" />
+              <figcaption>Prácticas en motocicleta.</figcaption>
+            </figure>
+            <figure className="photo photo--meter">
+              <img src={multimetro} alt="Multímetro marcando 2.67 voltios en el cableado de una motocicleta" width="400" height="345" loading="lazy" />
+              <figcaption>
+                <strong>2.67 V</strong> Señal del TPS.
+              </figcaption>
+            </figure>
+          </div>
           <ul className="tool-list">
             {tools.map((t) => (
               <li key={t.name}>
-                <div className="tool-list__head">
-                  <h3>{t.name}</h3>
-                  <span>{t.spec}</span>
-                </div>
+                <h3>{t.name}</h3>
+                <p className="tool-list__spec">{t.spec}</p>
                 <p>{t.text}</p>
               </li>
             ))}
           </ul>
         </div>
-      </div>
 
-      <div className="container tools__carousel">
-        <Carousel name="test" wide />
+        <div className="section__carousel">
+          <Carousel name="test" wide />
+        </div>
       </div>
     </section>
   )
@@ -436,23 +392,17 @@ function CallToAction() {
   return (
     <section className="cta" id="reserva">
       <div className="container cta__inner">
-        <div>
-          <p className="cta__kicker">Cupos limitados</p>
-          <h2 className="cta__title">¡Reserva tu cupo!</h2>
-          <p className="cta__text">
-            Escríbenos por WhatsApp y te contamos fechas, horarios y todo lo que necesitas para
-            empezar.
-          </p>
-        </div>
+        <h2>¡Reserva tu cupo!</h2>
+        <p className="lead">
+          Cupos limitados. Escríbenos por WhatsApp y te contamos fechas, horarios y todo lo que
+          necesitas para empezar.
+        </p>
         <a href={WHATSAPP} target="_blank" rel="noreferrer" className="cta__phone">
-          <span className="cta__phone-icon">
-            <WhatsAppIcon />
-          </span>
-          <span className="cta__phone-text">
+          <WhatsAppIcon />
+          <span>
             <small>Escríbenos al</small>
             {PHONE}
           </span>
-          <Arrow />
         </a>
       </div>
     </section>
@@ -463,15 +413,8 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <a href="#inicio" className="brand">
-          <span className="brand__mark">
-            <EngineMark size={26} />
-          </span>
-          <span className="brand__name">
-            EFI <span>Training</span>
-          </span>
-        </a>
-        <p>Curso de inyección electrónica para motocicletas</p>
+        <Brand size={44} />
+        <p>Curso de inyección electrónica para motocicletas.</p>
         <p className="footer__copy">© {YEAR} EFI Training</p>
       </div>
     </footer>
@@ -484,7 +427,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Ticker />
+        <Terms />
         <Syllabus />
         <Method />
         <Dynamics />
